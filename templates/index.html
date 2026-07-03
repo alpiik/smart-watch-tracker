@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <title>Tooted</title>
+</head>
+<body>
+  <h1>Tooted andmebaasist</h1>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul>
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <form method="get" action="/">
+    <label for="min_price">Näita tooteid, mis on kallimad kui:</label>
+    <input type="text" id="min_price" name="min_price" value="{{ min_price_raw }}">
+    <button type="submit">Otsi</button>
+  </form>
+
+  <form method="post" action="/refresh" style="margin-top: 1rem;">
+    <button type="submit">Uuenda andmeid kaabitsast</button>
+  </form>
+
+  {% if error %}
+    <p>{{ error }}</p>
+  {% endif %}
+
+  <p>Kokku kuvatud: {{ count }}</p>
+
+  <table border="1" cellpadding="6" cellspacing="0">
+    <tr>
+      <th>ID</th>
+      <th>Nimi</th>
+      <th>Hind</th>
+      <th>Pilt</th>
+    </tr>
+    {% for product in products %}
+      <tr>
+        <td>{{ product.id }}</td>
+        <td>{{ product.title }}</td>
+        <td>{{ '%.2f'|format(product.price) }} €</td>
+        <td>
+          <img src="{{ product.picture_href }}" width="100">
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
