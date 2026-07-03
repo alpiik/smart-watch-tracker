@@ -23,7 +23,7 @@ def index():
         try:
             min_price = float(min_price_raw.replace(',', '.'))
         except ValueError:
-            error = 'Hinna väärtus peab olema number.'
+            error = 'Price value must be a number.'
 
     products = fetch_products(min_price=min_price) if error is None else []
     return render_template(
@@ -38,7 +38,7 @@ def index():
 @app.route('/refresh', methods=['POST'])
 def refresh():
     subprocess.run([sys.executable, str(BASE_DIR / 'scraper.py')], check=True)
-    flash('Andmed uuendati andmebaasis.')
+    flash('Database updated.')
     return redirect(url_for('index'))
 
 

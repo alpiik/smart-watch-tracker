@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="et">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Tooted</title>
+  <title>Products</title>
 </head>
 <body>
-  <h1>Tooted andmebaasist</h1>
+  <h1>Products from database</h1>
 
   {% with messages = get_flashed_messages() %}
     {% if messages %}
@@ -18,27 +18,27 @@
   {% endwith %}
 
   <form method="get" action="/">
-    <label for="min_price">Näita tooteid, mis on kallimad kui:</label>
+    <label for="min_price">Show products priced above:</label>
     <input type="text" id="min_price" name="min_price" value="{{ min_price_raw }}">
-    <button type="submit">Otsi</button>
+    <button type="submit">Search</button>
   </form>
 
   <form method="post" action="/refresh" style="margin-top: 1rem;">
-    <button type="submit">Uuenda andmeid kaabitsast</button>
+    <button type="submit">Refresh data from scraper</button>
   </form>
 
   {% if error %}
     <p>{{ error }}</p>
   {% endif %}
 
-  <p>Kokku kuvatud: {{ count }}</p>
+  <p>Total shown: {{ count }}</p>
 
   <table border="1" cellpadding="6" cellspacing="0">
     <tr>
       <th>ID</th>
-      <th>Nimi</th>
-      <th>Hind</th>
-      <th>Pilt</th>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Picture</th>
     </tr>
     {% for product in products %}
       <tr>
